@@ -1,0 +1,14 @@
+[project]
+name = "withui3"
+version = "0.1.0"
+description = "包装的 PyWinRT 库以支持声明式 WinUI3 开发"
+readme = "README.md"
+authors = [
+    { name = "TaoEngine", email = "taoengine@qq.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
