@@ -1,10 +1,17 @@
-# Python-generated files
+# 由 Python 或 uv 生成的文件
 __pycache__/
 *.py[oc]
 build/
 dist/
 wheels/
 *.egg-info
+.venv/
+.uv-cache/
 
-# Virtual environments
-.venv
+# Agent 工作区文件
+.claude/
+.codex/
+.gemini/
+.dsh/
+.config/opencode/
+.pi/

@@ -7,8 +7,19 @@ authors = [
     { name = "TaoEngine", email = "taoengine@qq.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "winrt-microsoft-windowsappruntime-bootstrap>=4!2.6",
+    "winrt-microsoft-windowsappsdk-winui>=4!2.6",
+    "winrt-runtime>=4.1",
+    "winrt-windows-foundation>=4.0",
+    "winrt-windows-ui>=4!10.0",
+    "winrt-windows-ui-xaml-interop>=4!10.0",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
 build-backend = "uv_build"
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
+default = true

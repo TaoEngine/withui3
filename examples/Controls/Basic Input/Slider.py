@@ -1,6 +1,5 @@
-from withui3.enums import Backdrop, Orientation, SliderSnapsTo, TickPlacement
-
 from withui3 import App, Slider, StackPanel, TextBlock
+from withui3.enums import Backdrop, Orientation, SliderSnapsTo, TickPlacement
 
 
 def example_page() -> None:

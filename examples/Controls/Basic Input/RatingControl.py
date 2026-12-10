@@ -1,6 +1,5 @@
-from withui3.enums import Backdrop, Orientation
-
 from withui3 import App, RatingControl, StackPanel, TextBlock
+from withui3.enums import Backdrop, Orientation
 
 
 def example_page() -> None:

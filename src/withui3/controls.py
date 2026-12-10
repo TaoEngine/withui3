@@ -1,0 +1,339 @@
+"""控件封装。
+
+类名与原生控件一一对应；没有额外的命名转换，属性名就是 pywinrt 的
+snake_case 投影名。每个类只声明“内容怎么挂、子元素往哪放”。
+"""
+
+from __future__ import annotations
+
+from winrt.microsoft.ui.xaml.controls import (
+    Button as _Button,
+    CheckBox as _CheckBox,
+    ColorPicker as _ColorPicker,
+    ComboBox as _ComboBox,
+    DropDownButton as _DropDownButton,
+    FlipView as _FlipView,
+    FontIcon as _FontIcon,
+    Grid as _NativeGrid,
+    GridView as _GridView,
+    HyperlinkButton as _HyperlinkButton,
+    Image as _Image,
+    MenuFlyout as _MenuFlyout,
+    MenuFlyoutItem as _MenuFlyoutItem,
+    RadioButton as _RadioButton,
+    RadioButtons as _RadioButtons,
+    RatingControl as _RatingControl,
+    Slider as _Slider,
+    SplitButton as _SplitButton,
+    TextBlock as _TextBlock,
+    TextBox as _TextBox,
+    ToggleSplitButton as _ToggleSplitButton,
+    ToggleSwitch as _ToggleSwitch,
+)
+from winrt.microsoft.ui.xaml.controls.primitives import (
+    RepeatButton as _RepeatButton,
+    ToggleButton as _ToggleButton,
+)
+from winrt.microsoft.ui.xaml.shapes import (
+    Ellipse as _Ellipse,
+    Rectangle as _Rectangle,
+)
+
+from ._core import Element, capture_elements
+from .layouts import StackLayout, make_host
+
+
+# ---------------------------------------------------------------------- 文本
+
+
+class TextBlock(Element):
+    _native_type = _TextBlock
+    _primary_attr = "text"
+
+
+# ---------------------------------------------------------------------- 按钮
+
+
+class Button(Element):
+    _native_type = _Button
+    _primary_attr = "content"
+    _content_attr = "content"
+    _supports_flyout = True
+
+
+class RepeatButton(Button):
+    _native_type = _RepeatButton
+
+
+class HyperlinkButton(Button):
+    _native_type = _HyperlinkButton
+
+
+class DropDownButton(Button):
+    _native_type = _DropDownButton
+
+
+class SplitButton(Element):
+    _native_type = _SplitButton
+    _primary_attr = "content"
+    _content_attr = "content"
+    _supports_flyout = True
+
+
+class ToggleSplitButton(SplitButton):
+    _native_type = _ToggleSplitButton
+
+
+class ToggleButton(Element):
+    _native_type = _ToggleButton
+    _primary_attr = "content"
+    _content_attr = "content"
+
+
+class CheckBox(ToggleButton):
+    _native_type = _CheckBox
+
+
+class RadioButton(ToggleButton):
+    _native_type = _RadioButton
+
+
+class ToggleSwitch(Element):
+    _native_type = _ToggleSwitch
+    _object_props = frozenset({"header", "on_content", "off_content"})
+
+
+# ---------------------------------------------------------------------- 输入
+
+
+class ComboBox(Element):
+    _native_type = _ComboBox
+    _children_attr = "items"
+    _object_props = frozenset({"header"})
+
+
+class RadioButtons(Element):
+    _native_type = _RadioButtons
+    _children_attr = "items"
+    _object_props = frozenset({"header"})
+
+
+class Slider(Element):
+    _native_type = _Slider
+    _object_props = frozenset({"header"})
+
+
+class RatingControl(Element):
+    _native_type = _RatingControl
+
+
+class ColorPicker(Element):
+    _native_type = _ColorPicker
+
+
+class TextBox(Element):
+    _native_type = _TextBox
+    _object_props = frozenset({"header"})
+
+
+# ---------------------------------------------------------------------- 形状
+
+
+class Rectangle(Element):
+    _native_type = _Rectangle
+
+
+class Ellipse(Element):
+    _native_type = _Ellipse
+
+
+# ---------------------------------------------------------------------- 集合与媒体
+
+
+class FlipView(Element):
+    _native_type = _FlipView
+    _children_attr = "items"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from winrt.microsoft.ui.xaml import HorizontalAlignment, VerticalAlignment
+
+        # FlipViewItem 默认按内容自然尺寸布局，图片会撑到原始像素；
+        # 让容器跟随 FlipView 的宽高，Image 才能按 Uniform 缩放。
+        if "horizontal_content_alignment" not in kwargs:
+            self.native.horizontal_content_alignment = HorizontalAlignment.STRETCH
+        if "vertical_content_alignment" not in kwargs:
+            self.native.vertical_content_alignment = VerticalAlignment.STRETCH
+
+    def _set_prop(self, name, value):
+        if name == "orientation":
+            _apply_flipview_orientation(self.native, value)
+            return
+        super()._set_prop(name, value)
+
+
+class Image(Element):
+    _native_type = _Image
+
+    def _set_prop(self, name, value):
+        if name == "source":
+            setattr(self.native, "source", _image_source(value))
+            return
+        super()._set_prop(name, value)
+
+
+class GridView(Element):
+    _native_type = _GridView
+    _children_attr = "items"
+
+
+class ItemsRepeater(Element):
+    """数据驱动的重复器：Python 列表 + Python 模板 → 原生面板。"""
+
+    _native_type = _NativeGrid
+
+    def __init__(self, *args, **kwargs) -> None:
+        object.__setattr__(self, "items", [])
+        object.__setattr__(self, "item_template", None)
+        object.__setattr__(self, "layout", None)
+        super().__init__(*args, **kwargs)
+        self.refresh()
+
+    def _set_prop(self, name, value) -> None:
+        if name in ("items", "item_template", "layout"):
+            object.__setattr__(self, name, value)
+            return
+        super()._set_prop(name, value)
+
+    def refresh(self) -> None:
+        self.native.children.clear()
+        host = make_host(self.layout if self.layout is not None else StackLayout())
+        self.native.children.append(host.panel)
+
+        template = self.item_template
+        if template is None:
+            return
+        for item in list(self.items):
+            with capture_elements() as created:
+                template(item)
+            if not created:
+                continue
+            if len(created) == 1:
+                host.add(created[0].native)
+            else:
+                from winrt.microsoft.ui.xaml.controls import (
+                    StackPanel as NativeStackPanel,
+                )
+
+                panel = NativeStackPanel()
+                for extra in created:
+                    panel.children.append(extra.native)
+                host.add(panel)
+
+
+# ---------------------------------------------------------------------- 菜单
+
+
+class MenuFlyout(Element):
+    _native_type = _MenuFlyout
+    _is_flyout = True
+    _children_attr = "items"
+
+
+class MenuFlyoutItem(Element):
+    _native_type = _MenuFlyoutItem
+    _primary_attr = "text"
+    _icon_attr = "icon"
+
+
+class FontIcon(Element):
+    _native_type = _FontIcon
+    _is_icon = True
+
+
+# ---------------------------------------------------------------------- 转换
+
+
+def _image_source(value):
+    """把相对路径 / URL 转成 ImageSource；原生对象原样返回。"""
+    from pathlib import Path
+
+    from winrt.microsoft.ui.xaml.media.imaging import BitmapImage
+    from winrt.windows.foundation import Uri
+
+    if not isinstance(value, str):
+        return value
+    if "://" in value or value.startswith(("ms-appx:", "ms-appdata:", "data:")):
+        return BitmapImage(Uri(value))
+
+    path = Path(value).expanduser()
+    if not path.is_absolute():
+        path = Path.cwd() / path
+    path = path.resolve()
+    if not path.exists():
+        raise FileNotFoundError(f"图片不存在：{path}")
+    # 注意：Windows App SDK 读不了百分号编码过的中文路径（BitmapImage 会
+    # ImageFailed），所以这里保留原始 Unicode，只把反斜杠换成正斜杠。
+    return BitmapImage(Uri("file:///" + path.as_posix()))
+
+
+_VERTICAL_PANEL = None
+
+
+def _vertical_items_panel_template():
+    """FlipView 没有 Orientation 属性，垂直方向要换 ItemsPanel。"""
+    global _VERTICAL_PANEL
+    if _VERTICAL_PANEL is None:
+        from winrt.microsoft.ui.xaml.controls import ItemsPanelTemplate
+        from winrt.microsoft.ui.xaml.markup import XamlReader
+
+        xaml = (
+            '<ItemsPanelTemplate '
+            'xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" '
+            'xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">'
+            '<StackPanel Orientation="Vertical"/>'
+            "</ItemsPanelTemplate>"
+        )
+        _VERTICAL_PANEL = XamlReader.load(xaml).as_(ItemsPanelTemplate)
+    return _VERTICAL_PANEL
+
+
+def _apply_flipview_orientation(native, value):
+    from winrt.microsoft.ui.xaml.controls import Orientation as NativeOrientation
+
+    if value == NativeOrientation.VERTICAL:
+        native.items_panel = _vertical_items_panel_template()
+    elif value == NativeOrientation.HORIZONTAL:
+        return
+    else:
+        raise TypeError(f"FlipView orientation 只接受 Orientation，收到 {value!r}")
+
+
+__all__ = [
+    "Button",
+    "CheckBox",
+    "ColorPicker",
+    "ComboBox",
+    "DropDownButton",
+    "Ellipse",
+    "FlipView",
+    "FontIcon",
+    "GridView",
+    "HyperlinkButton",
+    "Image",
+    "ItemsRepeater",
+    "MenuFlyout",
+    "MenuFlyoutItem",
+    "RadioButton",
+    "RadioButtons",
+    "RatingControl",
+    "Rectangle",
+    "RepeatButton",
+    "Slider",
+    "SplitButton",
+    "TextBlock",
+    "TextBox",
+    "ToggleButton",
+    "ToggleSplitButton",
+    "ToggleSwitch",
+]

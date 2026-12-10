@@ -1,6 +1,5 @@
-from withui3.enums import Backdrop, Orientation
-
 from withui3 import App, StackPanel, TextBlock, ToggleSwitch
+from withui3.enums import Backdrop, Orientation
 
 
 def example_page() -> None:
@@ -24,7 +23,11 @@ def example_page() -> None:
         )
 
         # 禁用状态的开关
-        ToggleSwitch(is_enabled=False)
+        ToggleSwitch(
+            header="开不了的放弃吧",
+            off_content="不愿意的再怎么强开也没用",
+            is_enabled=False,
+        )
 
 
 if __name__ == "__main__":

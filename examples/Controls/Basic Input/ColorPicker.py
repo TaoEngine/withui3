@@ -1,6 +1,5 @@
-from withui3.enums import Backdrop, ColorSpectrumShape, Orientation
-
 from withui3 import App, ColorPicker, StackPanel
+from withui3.enums import Backdrop, ColorSpectrumShape, Orientation
 
 
 def example_page() -> None:

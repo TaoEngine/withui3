@@ -3,6 +3,191 @@ revision = 5
 requires-python = ">=3.13"
 
 [[package]]
+name = "typing-extensions"
+version = "4.16.0"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz", hash = "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5", size = 113555, upload-time = "2026-07-02T08:40:05.92Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", size = 45571, upload-time = "2026-07-02T08:40:04.659Z" },
+]
+
+[[package]]
+name = "winrt-microsoft-windowsappruntime-bootstrap"
+version = "4!2.7.0"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+dependencies = [
+    { name = "winrt-runtime" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/eb/2c/71c497631d6f9abb94696f61bba0a317c6812d4d07b4bceffb05e1fc4a40/winrt_microsoft_windowsappruntime_bootstrap-4!2.7.0.tar.gz", hash = "sha256:8b0810532c3c0d60d044d95fcab808b2b6a8d690e488952080c2c4ff74e3ed5d", size = 17824, upload-time = "2026-11-24T01:20:45.623Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/d5/57/e0e0852010640ec50e530514cad710ae20337c795745f75d7daebb2a02fe/winrt_microsoft_windowsappruntime_bootstrap-4!2.7.0-cp311-abi3-win32.whl", hash = "sha256:3300b49c943dadac38de11f85c6a9ff52bafe562156af623b80658d5a5976762", size = 182696, upload-time = "2026-11-24T01:20:26.448Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/52/cb/ae234a07a11ffd99d80f51d6b35859aa328e4b8774e3f1f54a370c3b0bac/winrt_microsoft_windowsappruntime_bootstrap-4!2.7.0-cp311-abi3-win_amd64.whl", hash = "sha256:859fd56fbaab017da3458670fc74136d4b4e2204e800bdfb881c776706e77548", size = 197369, upload-time = "2026-11-24T01:20:27.813Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/b4/81/2c59d2d3886884f66ec4d1a1e44e4edab37ffac270bc790f56ced7c5a49c/winrt_microsoft_windowsappruntime_bootstrap-4!2.7.0-cp311-abi3-win_arm64.whl", hash = "sha256:5c52c904a8208d1371cef2d6a6b89c3323c779138e2ba2e6cdfeceef4ed00246", size = 190534, upload-time = "2026-11-24T01:20:28.916Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/ed/82/c9ba0e35bd828d8c296bbeda1515a41ace688e9f34b70783b86d7b1910cb/winrt_microsoft_windowsappruntime_bootstrap-4!2.7.0-cp314-cp314t-win32.whl", hash = "sha256:03e3cebd7c87e13ab9b66f6358b7d09a74a772f6db5784e31a5042600b48dfc9", size = 186425, upload-time = "2026-11-24T01:20:29.967Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/e4/d3/4795e5a5b0227ab5c5b87afdbce8c6d1cbc5be8f7bfc67c13b498f057529/winrt_microsoft_windowsappruntime_bootstrap-4!2.7.0-cp314-cp314t-win_amd64.whl", hash = "sha256:dd157531286afa94327ab3dac371305c37e576d14ec16cd311e59b992b10bea5", size = 202512, upload-time = "2026-11-24T01:20:31.264Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/45/96/92ba9fc46b2706e83a28bf4d97cad6c5adabb4a2fe94e58d13a4a19b75e4/winrt_microsoft_windowsappruntime_bootstrap-4!2.7.0-cp314-cp314t-win_arm64.whl", hash = "sha256:2af6bb1d34b5aa210d7602d1b320e1b33104b38bf3c4f52cb93f8f50959f39ef", size = 194852, upload-time = "2026-11-24T01:20:32.395Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/c7/07/f34192ef3fe899ef6273c7cc1f75ef4c88b6c7926384bc0dff5b1e5f18e4/winrt_microsoft_windowsappruntime_bootstrap-4!2.7.0-cp315-cp315t-win32.whl", hash = "sha256:0a5691b53f185f5e97f04434b90bf000576aa32b13e9fe29a93ea0bdcc9935dd", size = 186420, upload-time = "2026-11-24T01:20:33.706Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/e0/a7/313ae2757f692f05d7f7f104b9f0f296d2a7e20a1d9826bfd1c7a6757c83/winrt_microsoft_windowsappruntime_bootstrap-4!2.7.0-cp315-cp315t-win_amd64.whl", hash = "sha256:1f6aa2c8144b704454c6a5370de8641b6f7ab6127b419ad69bcd9e4c5bce591e", size = 202514, upload-time = "2026-11-24T01:20:34.83Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/8b/f0/4cedd32560aa35eafdd6befcb981d3579a41bd72ca5f18342d36d2557dbe/winrt_microsoft_windowsappruntime_bootstrap-4!2.7.0-cp315-cp315t-win_arm64.whl", hash = "sha256:a7867863d4e6ec87cfac6d37c9f0ac633dc3746d3cd7913ed255524b24547bd8", size = 194851, upload-time = "2026-11-24T01:20:35.93Z" },
+]
+
+[[package]]
+name = "winrt-microsoft-windowsappsdk-foundation"
+version = "4!2.7.0"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+dependencies = [
+    { name = "winrt-microsoft-windowsappsdk-interactiveexperiences" },
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation" },
+    { name = "winrt-windows-foundation-collections" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/6f/22/d63aee99a6ab336301fe0733b3be777da76763fabb8afe28d95b91efd3e9/winrt_microsoft_windowsappsdk_foundation-4!2.7.0.tar.gz", hash = "sha256:69f5c3ca3542bb5d056376d47231006cc5799a6611d7dd7cbc0aec02b9f4caf1", size = 88751, upload-time = "2026-11-24T01:20:47.207Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/bb/a4/964985839771da73d8176ad6df9ee9197a07ac431c0d99d561a892f7229d/winrt_microsoft_windowsappsdk_foundation-4!2.7.0-py3-none-any.whl", hash = "sha256:ebbbaab3b44af335ac9fa0f48d99b3870a91aebabbe437db9dfe68dbb55ff9d5", size = 128434, upload-time = "2026-11-24T01:20:38.102Z" },
+]
+
+[[package]]
+name = "winrt-microsoft-windowsappsdk-interactiveexperiences"
+version = "4!2.7.0"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+dependencies = [
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation" },
+    { name = "winrt-windows-foundation-collections" },
+    { name = "winrt-windows-storage-streams" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/b0/14/d154ce3dc8a09e426e5ec16b9dd9d15f03fccda86fd787337ddd375a1b5f/winrt_microsoft_windowsappsdk_interactiveexperiences-4!2.7.0.tar.gz", hash = "sha256:3c2e5047737ddfcf2799eee94027c73ab48ecbbf1dc8a3614f1e7a9b4943778c", size = 161906, upload-time = "2026-11-24T01:20:48.103Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/aa/17/f9280a82d5a540ba66a71e8894de731b90749744a438c911716a21808d9e/winrt_microsoft_windowsappsdk_interactiveexperiences-4!2.7.0-py3-none-any.whl", hash = "sha256:eb25a1cb95eec3aa1b3f8ce8e97d6b98499af90a7e30be0c378dd0512da41a45", size = 200079, upload-time = "2026-11-24T01:20:39.239Z" },
+]
+
+[[package]]
+name = "winrt-microsoft-windowsappsdk-winui"
+version = "4!2.7.0"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+dependencies = [
+    { name = "winrt-microsoft-windowsappsdk-foundation" },
+    { name = "winrt-microsoft-windowsappsdk-interactiveexperiences" },
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation" },
+    { name = "winrt-windows-foundation-collections" },
+    { name = "winrt-windows-storage-streams" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/64/5f/27f6e2295bb21673b3947e103f23cc6f771860b897e5ee8496a642a580ff/winrt_microsoft_windowsappsdk_winui-4!2.7.0.tar.gz", hash = "sha256:c22e96cbaf5ca8126452128d39db2b6f1a472c0616c9335f3147150678a635af", size = 634398, upload-time = "2026-11-24T01:20:50.983Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/92/7c/c451cea91629805db6bd9d4c7508db27743c6c2ed0c6645bc90c7613aef0/winrt_microsoft_windowsappsdk_winui-4!2.7.0-py3-none-any.whl", hash = "sha256:55d9b42a84cad36be0414bf62ae9e50c230e981be9a4d119571cea24ef3482c2", size = 713231, upload-time = "2026-11-24T01:20:42.655Z" },
+]
+
+[[package]]
+name = "winrt-runtime"
+version = "4.2.1"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/55/fa/b0234f7d3656919ad02481b711eac6e63fae3628aef7970effa0270cf968/winrt_runtime-4.2.1.tar.gz", hash = "sha256:5bd607fe329d4823fe3278105eedc4194efd60bd1eaba18103a93b3b2c90fe4d", size = 450941, upload-time = "2026-11-23T23:13:52.057Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/2d/d9/7c086d190e289cd1e83a21ad45be31b9871abb3e9d8e7c713407b40f065c/winrt_runtime-4.2.1-cp313-cp313-win32.whl", hash = "sha256:9fc72129a9f2000fefe3aeaa03432c60631a7a5a766fb53a4ba1f3bf1b8179ac", size = 209919, upload-time = "2026-11-23T23:13:33.222Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/07/ee/3ad1571223a5c8c8f96e6fcbdecb5afbd4eb92e28825129571b30651029c/winrt_runtime-4.2.1-cp313-cp313-win_amd64.whl", hash = "sha256:63c1105fd84c96e5db9757364333645d4f5cfe56907d40538a1bb3b19394c32c", size = 252163, upload-time = "2026-11-23T23:13:34.319Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/a5/a0/7050e613d8f67b610168637bb1b9d0402658af0fc6061405f6e2773e7256/winrt_runtime-4.2.1-cp313-cp313-win_arm64.whl", hash = "sha256:da9b2e9629fda87d85fe6182329e9198237f40c6f355bc830072db853c27ee15", size = 238223, upload-time = "2026-11-23T23:13:35.677Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/d4/34/70b1a54f2f66f83e240778afbbb8b8bd693120b7f313f345d7c704830ea1/winrt_runtime-4.2.1-cp314-cp314-win32.whl", hash = "sha256:b190496cde441d80b238878f760d958f7f65a21173a4faafc589b199f7b6b088", size = 215743, upload-time = "2026-11-23T23:13:36.865Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/55/fb/02c67fcd9665b043080fc1054bda75135a3f6b578eb1c1510f56577beba0/winrt_runtime-4.2.1-cp314-cp314-win_amd64.whl", hash = "sha256:a098bbf9aa226427213cb65c2271a7973ea6e630acba191cbda5ade48be74caa", size = 261087, upload-time = "2026-11-23T23:13:38.093Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/57/9d/44adb44574e520d5f4df1af2194991f9525b9e47a058f98a07763e02c6cd/winrt_runtime-4.2.1-cp314-cp314-win_arm64.whl", hash = "sha256:7f1032ed4563a954520cda22510d5ad2c5be0e4223be1cff0f658010435106b6", size = 246198, upload-time = "2026-11-23T23:13:39.47Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/97/cd/8231cda15a6e2f0d21c252cb5f26ce51117bf15f8f4c0ff76839dbe2d603/winrt_runtime-4.2.1-cp314-cp314t-win32.whl", hash = "sha256:8125fbc026783f8aa251e1bbeba54999b6a23e69dc4cedda2e97a9c43541b803", size = 220439, upload-time = "2026-11-23T23:13:40.91Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/5e/39/2b2367e40e9c696a700bcd6642c094d6ef43127a1d8a11066f53063a82a6/winrt_runtime-4.2.1-cp314-cp314t-win_amd64.whl", hash = "sha256:a74e160e7d6dce4f526fd8f8e9b1caef89c4bbd85635c86380900f09c604a701", size = 269502, upload-time = "2026-11-23T23:13:42.409Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/0e/de/68203f7ad83650ff9a3ec480bd7eb2008a2f47223f4f35f994bf251b6ca6/winrt_runtime-4.2.1-cp314-cp314t-win_arm64.whl", hash = "sha256:7d513c7d6913640204dfb722a48333c0270f4d662baa3d548ce7f1f7714c3bbf", size = 254998, upload-time = "2026-11-23T23:13:43.768Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/00/e4/4fc580e3685fc5300e1d03bddc03e1fff025cbd1b8159bcc71daddf44281/winrt_runtime-4.2.1-cp315-cp315-win32.whl", hash = "sha256:2fb89c1378b11a1e7688f3cab6b89b4a6dae3084a3201e799c74c15563875c1b", size = 215968, upload-time = "2026-11-23T23:13:44.868Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/a0/78/c264d7ed74f57be56d52f73fc8214041ac71866f537ffd5570fd1fa2c0c5/winrt_runtime-4.2.1-cp315-cp315-win_amd64.whl", hash = "sha256:8f85ca1f370477581c0084239d8a0d62c3ce36015a05a40c0c125846141f0124", size = 261423, upload-time = "2026-11-23T23:13:46.047Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/8f/02/6e7b29e137515f2ba3ee9a4affec4862448842a73e13f14d7623d1bbd8bd/winrt_runtime-4.2.1-cp315-cp315-win_arm64.whl", hash = "sha256:c538be372db10a2864775acc5becb8e00c296d27a7e164ae6c3f2c11cd546697", size = 246581, upload-time = "2026-11-23T23:13:47.242Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/43/d5/821e926bdf237666cf49434b778f9b3fea5ebb34efefe0932fb1c6dbf7c0/winrt_runtime-4.2.1-cp315-cp315t-win32.whl", hash = "sha256:ea34b6b9a19409225b0f798e16201a08c1eb48b132a18fb80b0b952ac4c0548e", size = 220750, upload-time = "2026-11-23T23:13:48.413Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/a4/d8/356c8658b07c2e082ac9a52fb73d67028009778b1dd185c652bbdd2e4827/winrt_runtime-4.2.1-cp315-cp315t-win_amd64.whl", hash = "sha256:c2546d082c071cbf5d8eac6faf2189a4124b84b8d03efe5b2355aeb0eeaa5fca", size = 269597, upload-time = "2026-11-23T23:13:49.61Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/4d/24/a281fb9f36206664ee7f56ddf1a8f331f5218e28ebf8ea79c8f4e67effc1/winrt_runtime-4.2.1-cp315-cp315t-win_arm64.whl", hash = "sha256:47fbf015d6582e78c60ca2017d53c12d4bff2beb70c59b75c55ed51d72155048", size = 255258, upload-time = "2026-11-23T23:13:50.743Z" },
+]
+
+[[package]]
+name = "winrt-windows-foundation"
+version = "4!10.0.28000.2957"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+dependencies = [
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation-collections" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/57/44/2e4c51cdaff9cecbeb2f93c1de1135f5ed1b135205eca01ac723082b349d/winrt_windows_foundation-4!10.0.28000.2957.tar.gz", hash = "sha256:6f7d8e932e283991cd931741f84dc7c2e8bc595b4df09de73d16c1d580fc678a", size = 13969, upload-time = "2026-10-31T23:44:22.665Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/aa/9d/fd8d66972454141acb2c7bbdc01655d62f305e8b65104502a9ce248c3723/winrt_windows_foundation-4!10.0.28000.2957-py3-none-any.whl", hash = "sha256:0669de7ce480806a0f9a46d005837799e37f1738911b54c4bc04788b37974e69", size = 17675, upload-time = "2026-10-31T23:39:34.387Z" },
+]
+
+[[package]]
+name = "winrt-windows-foundation-collections"
+version = "4!10.0.28000.2957"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+dependencies = [
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/4c/c3/ea71573d8aa64235a7860314c4d6ec69f726e5ead46d253873fb17639543/winrt_windows_foundation_collections-4!10.0.28000.2957.tar.gz", hash = "sha256:38989873bbdace2346d24168ceb66359800b7429128ea2ef1a36da55b255af1e", size = 8693, upload-time = "2026-10-31T23:44:23.349Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/b7/f1/c8d3b74f1f89397ee826a1a5dc8085431664fc5f4d3660643b3cf9c9b536/winrt_windows_foundation_collections-4!10.0.28000.2957-py3-none-any.whl", hash = "sha256:0401c1b6ed512d1fdad8ba1571698e9000ebee6a69781db9a01994ffcc54a503", size = 11342, upload-time = "2026-10-31T23:39:35.446Z" },
+]
+
+[[package]]
+name = "winrt-windows-storage-streams"
+version = "4!10.0.28000.2957"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+dependencies = [
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation" },
+    { name = "winrt-windows-foundation-collections" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/9b/5a/db5b75cf82b834963d4440e23ea0d6ecbd06d788d4f2b854ef0eec48376a/winrt_windows_storage_streams-4!10.0.28000.2957.tar.gz", hash = "sha256:6284341b4b01ab872007def0b8d29bf30d84d46f6922f6e42be1d738d6bf2ff7", size = 16649, upload-time = "2026-10-31T23:45:47.22Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/d5/8d/0fc70dedc79e36acab9aff05cdceb112a7512176f901ee37f6e522dfbfad/winrt_windows_storage_streams-4!10.0.28000.2957-py3-none-any.whl", hash = "sha256:e113832320f2e7f8b09cedfb400cb7eaf0ac769ad1f2038ddbe88801497916c4", size = 18829, upload-time = "2026-10-31T23:41:34.224Z" },
+]
+
+[[package]]
+name = "winrt-windows-ui"
+version = "4!10.0.28000.2957.1"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+dependencies = [
+    { name = "winrt-runtime" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/11/d2/0e11050616b9eeafc011b075bcebba35fb0d4b774163cfbd9ab06e51aa6f/winrt_windows_ui-4!10.0.28000.2957.1.tar.gz", hash = "sha256:5496cc7ee3af7bb0921fcca0ac64a6614796deea9b02f68d45b0b3b42e359791", size = 6887, upload-time = "2026-11-05T20:34:52.039Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/ca/ff/064fb34b8598f47dbca27d3fe9a94cc5d3450667a43c80f0cc37989ad50b/winrt_windows_ui-4!10.0.28000.2957.1-py3-none-any.whl", hash = "sha256:2b94db34283779b72cc0786d597c3ec7c6c5592b7b6c10484b72f0dbdeb79b9d", size = 9407, upload-time = "2026-11-05T20:34:38.805Z" },
+]
+
+[[package]]
+name = "winrt-windows-ui-xaml-interop"
+version = "4!10.0.28000.2957"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }
+dependencies = [
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation" },
+]
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/5b/12/342c86543d113e135ab7acfd7aabb0c24ac358e880d13576224d30e0bfbb/winrt_windows_ui_xaml_interop-4!10.0.28000.2957.tar.gz", hash = "sha256:abebb857e61883124a79ee7dabf1243bdc2894eb75d3c3a93ffde3366fc37fe1", size = 5352, upload-time = "2026-10-31T23:46:39.139Z" }
+wheels = [
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/67/f9/0380743bb3464d043145e86bde2563ecf5859775366483948f5fdc3d391a/winrt_windows_ui_xaml_interop-4!10.0.28000.2957-py3-none-any.whl", hash = "sha256:9befd56b46d540fa4d477fd57b02c60cfcfef27f0b4e89c4deb6ce8bf671511a", size = 7449, upload-time = "2026-10-31T23:42:44.239Z" },
+]
+
+[[package]]
 name = "withui3"
 version = "0.1.0"
 source = { editable = "." }
+dependencies = [
+    { name = "winrt-microsoft-windowsappruntime-bootstrap" },
+    { name = "winrt-microsoft-windowsappsdk-winui" },
+    { name = "winrt-runtime" },
+    { name = "winrt-windows-foundation" },
+    { name = "winrt-windows-ui" },
+    { name = "winrt-windows-ui-xaml-interop" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "winrt-microsoft-windowsappruntime-bootstrap", specifier = ">=4!2.6" },
+    { name = "winrt-microsoft-windowsappsdk-winui", specifier = ">=4!2.6" },
+    { name = "winrt-runtime", specifier = ">=4.1" },
+    { name = "winrt-windows-foundation", specifier = ">=4.0" },
+    { name = "winrt-windows-ui", specifier = ">=4!10.0" },
+    { name = "winrt-windows-ui-xaml-interop", specifier = ">=4!10.0" },
+]
