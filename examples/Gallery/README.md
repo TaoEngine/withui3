@@ -212,7 +212,7 @@ src/withui3/
 └─ _titlebar.py  # 用 ctypes 写 IReference<Color>，直接调用 IAppWindowTitleBar vtable 槽位设置标题栏按钮颜色
 ```
 
-相关测试（位于仓库 `tests/`）：`tests/smoke_gallery.py`、`tests/smoke_library_features.py`（第一批库能力）、`tests/smoke_library_controls.py`（第二批库控件）、`tests/smoke_library_window.py`（TitleBar / Mica / 主题画刷 / 标题栏配色 / 最小窗口）。示例用到的三张本地电台图位于 `examples/static/`。
+相关测试（位于仓库 `tests/`）：`tests/smoke_gallery.py`、`tests/smoke_library_features.py`（第一批库能力）、`tests/smoke_library_controls.py`（第二批库控件）、`tests/smoke_library_window.py`（TitleBar / Mica / 主题画刷 / 标题栏配色 / 最小窗口）。示例用到的三张本地电台图位于 Gallery 自己的 `assets/radio/`。
 
 ### 启动与渲染流程
 
@@ -256,7 +256,7 @@ src/withui3/
   - `ControlInfoData.json`：官方导航与控件元数据（19 个分组、127 个条目，保留英文原文）。Gallery 读取其中的标签、Docs、`ImagePath` 与分组结构；展示用的中文标题、简介与说明在 `catalog.py` 的 `PAGE_TEXT_ZH` / `CATEGORY_TITLES_ZH` / `CATEGORY_DESCRIPTIONS` 中维护，不改动官方 JSON，并且只展示 `IMPLEMENTED_IDS` 中的 25 个。
   - `control_images/*.png`：25 张官方控件图标，与 25 个已移植页面一一对应（其中项重复器 `ItemsRepeater` 的官方 `ImagePath` 是 `ListView.png`）。它们用于首页快捷入口、首页推荐位，以及分类页、全部控件页、搜索结果页的控件卡片。
   - `GalleryHeaderImage.png`：首页 Hero 的主视觉图。
-- **`examples/static/` 三张电台图**：`安徽交通广播.jpg`、`安徽生活广播.jpg`、`安徽音乐广播.jpg` 沿用仓库既有素材，不是本次从官方 Gallery 拷贝的内容。FlipView、GridView、Image 等页面通过 `Path(__file__).resolve().parents[4] / "static"` 在本地读取它们，**不联网下载**。Gallery 的示例图片全部来自本地文件；只有手动点击页头 `Microsoft Learn 文档` 链接时，才会交给系统浏览器打开官方文档。
+- **`assets/radio/` 三张电台图**：`安徽交通广播.jpg`、`安徽生活广播.jpg`、`安徽音乐广播.jpg` 沿用仓库既有素材，不是本次从官方 Gallery 拷贝的内容。FlipView、GridView、Image 等页面通过 `Path(__file__).resolve().parents[3] / "assets" / "radio"` 在本地读取它们，**不联网下载**。图片随 Gallery 自身保存；Minimal 的 `flip_view.py` / `grid_view.py` 也各自带一份 `assets/` 副本，两个示例都能独立运行。Gallery 的示例图片全部来自本地文件；只有手动点击页头 `Microsoft Learn 文档` 链接时，才会交给系统浏览器打开官方文档。
 
 ## 已知限制
 

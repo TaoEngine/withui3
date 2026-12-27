@@ -4,7 +4,7 @@
 
 每个页面先由 ``WITHUI3_GALLERY_START_PAGE`` 直接打开，
 再让 withui3 的冒烟交互自动点击侧栏的 Home，验证页面切换与事件绑定。
-判定与 tests/smoke_examples.py 一致：退出码 0、stderr 为空、冒烟标记齐全。
+判定与 tests/smoke_minimal.py 一致：退出码 0、stderr 为空、冒烟标记齐全。
 """
 
 from __future__ import annotations

@@ -11,7 +11,8 @@ from winrt.microsoft.ui.xaml.controls import (
 
 from ._core import Element
 
-# StackPanel 原生没有边框属性；带这些参数时自动套一层 Border。
+# WinUI 3 原生 StackPanel 本身也支持边框/圆角属性；withui3 仍保留统一的装饰型
+# 包装规则：只要传入这些边框参数，就把原生根换成 Border(child=内层 StackPanel)。
 _BORDER_PROPS = frozenset({"border_brush", "border_thickness", "corner_radius"})
 
 

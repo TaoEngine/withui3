@@ -1,4 +1,4 @@
-"""Image：固定尺寸、Stretch 拉伸模式，以及从 examples/static 加载的本地图片卡片。"""
+"""Image：固定尺寸、Stretch 拉伸模式，以及从 assets/radio 加载的本地图片卡片。"""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from ... import ui
 from ...catalog import PAGE_LOOKUP
 from ...theme import BORDER, SURFACE, SURFACE_ALT, TEXT_PRIMARY, TEXT_SECONDARY
 
-STATIC_DIR = Path(__file__).resolve().parents[4] / "static"
+RADIO_ASSETS_DIR = Path(__file__).resolve().parents[3] / "assets" / "radio"
 
 
 def fixed_size_images() -> None:
@@ -31,7 +31,7 @@ def fixed_size_images() -> None:
         ):
             with StackPanel(orientation=Orientation.Vertical, spacing=6):
                 Image(
-                    source=str(STATIC_DIR / file_name),
+                    source=str(RADIO_ASSETS_DIR / file_name),
                     width=120,
                     height=120,
                     stretch=Stretch.UNIFORM,
@@ -67,7 +67,7 @@ def image_stretch_modes() -> None:
                     corner_radius=6,
                 ):
                     Image(
-                        source=str(STATIC_DIR / "安徽音乐广播.jpg"),
+                        source=str(RADIO_ASSETS_DIR / "安徽音乐广播.jpg"),
                         stretch=stretch,
                     )
                 TextBlock(
@@ -94,7 +94,7 @@ def local_image_card() -> None:
     ):
         with Border(width=150, height=150, corner_radius=10):
             Image(
-                source=str(STATIC_DIR / "安徽音乐广播.jpg"),
+                source=str(RADIO_ASSETS_DIR / "安徽音乐广播.jpg"),
                 stretch=Stretch.UNIFORM_TO_FILL,
             )
         with StackPanel(
@@ -105,7 +105,7 @@ def local_image_card() -> None:
         ):
             TextBlock("安徽音乐广播", font_size=18, foreground=TEXT_PRIMARY)
             TextBlock(
-                "这张图片通过本地文件路径从 examples/static 加载，不会发起任何网络请求。",
+                "这张图片通过本地文件路径从 assets/radio 加载，不会发起任何网络请求。",
                 font_size=13,
                 foreground=TEXT_SECONDARY,
                 text_wrapping=True,
@@ -117,7 +117,7 @@ def build_image_page(navigate: Callable[[str], None] | None = None) -> None:
     ui.page_header(page.title, page.description, eyebrow=page.group_title, docs=page.docs)
     ui.example_card(
         "固定尺寸的图像",
-        "三张本地电台图片均以 120 x 120 的固定尺寸显示，图片文件位于 examples/static 目录。",
+        "三张本地电台图片均以 120 x 120 的固定尺寸显示，图片文件位于 assets/radio 目录。",
         fixed_size_images,
     )
     ui.example_card(

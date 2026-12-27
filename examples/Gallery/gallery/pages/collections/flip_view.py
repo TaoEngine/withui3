@@ -12,8 +12,9 @@ from ... import ui
 from ...catalog import PAGE_LOOKUP
 from ...theme import TEXT_SECONDARY
 
-# 当前文件位于 examples/Gallery/gallery/pages/collections/，上溯四层到 examples/。
-STATIONS_DIR = Path(__file__).resolve().parents[4] / "static"
+# 当前文件位于 examples/Gallery/gallery/pages/collections/，上溯三层到 Gallery/。
+# 电台图片随 Gallery 的 assets/radio 保存，示例自身保持自包含。
+STATIONS_DIR = Path(__file__).resolve().parents[3] / "assets" / "radio"
 STATIONS = (
     (STATIONS_DIR / "安徽交通广播.jpg", "安徽交通广播"),
     (STATIONS_DIR / "安徽生活广播.jpg", "安徽生活广播"),
