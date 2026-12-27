@@ -15,7 +15,10 @@ from winrt.microsoft.ui.xaml import (
 )
 from winrt.microsoft.ui.xaml.controls import (
     ColorSpectrumShape as _ColorSpectrumShape,
+    InfoBarSeverity as _InfoBarSeverity,
     ListViewSelectionMode as _ListViewSelectionMode,
+    NavigationViewBackButtonVisible as _NavigationViewBackButtonVisible,
+    NavigationViewPaneDisplayMode as _NavigationViewPaneDisplayMode,
     Orientation as _Orientation,
 )
 from winrt.microsoft.ui.xaml.controls.primitives import (
@@ -82,6 +85,33 @@ class SelectionMode:
     Extended = _ListViewSelectionMode.EXTENDED
 
 
+class NavigationViewPaneDisplayMode:
+    """NavigationView 的导航栏展示方式。"""
+
+    Auto = _NavigationViewPaneDisplayMode.AUTO
+    Left = _NavigationViewPaneDisplayMode.LEFT
+    Top = _NavigationViewPaneDisplayMode.TOP
+    LeftCompact = _NavigationViewPaneDisplayMode.LEFT_COMPACT
+    LeftMinimal = _NavigationViewPaneDisplayMode.LEFT_MINIMAL
+
+
+class NavigationViewBackButtonVisible:
+    """NavigationView 返回按钮的显示策略。"""
+
+    Auto = _NavigationViewBackButtonVisible.AUTO
+    Visible = _NavigationViewBackButtonVisible.VISIBLE
+    Collapsed = _NavigationViewBackButtonVisible.COLLAPSED
+
+
+class InfoBarSeverity:
+    """InfoBar 的提示级别。"""
+
+    Informational = _InfoBarSeverity.INFORMATIONAL
+    Success = _InfoBarSeverity.SUCCESS
+    Warning = _InfoBarSeverity.WARNING
+    Error = _InfoBarSeverity.ERROR
+
+
 class FlowLayoutLineAlignment:
     """FlowLayout 的行对齐方式。"""
 
@@ -114,6 +144,9 @@ __all__ = [
     "ColorSpectrumShape",
     "FlowLayoutLineAlignment",
     "HorizontalAlignment",
+    "InfoBarSeverity",
+    "NavigationViewPaneDisplayMode",
+    "NavigationViewBackButtonVisible",
     "Orientation",
     "Placement",
     "SelectionMode",

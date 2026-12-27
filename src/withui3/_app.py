@@ -34,11 +34,25 @@ SWP_NOACTIVATE = 0x0010
 class App:
     """一个窗口的 WinUI 3 应用。"""
 
-    def __init__(self, page: Callable[[], None] | None = None) -> None:
+    def __init__(
+        self,
+        page: Callable[[], None] | None = None,
+        *,
+        scrollable: bool = True,
+        content_padding: Any = 16,
+        extends_content_into_title_bar: bool = False,
+    ) -> None:
         self.page = page
         self.window_title = "WithUI3"
         self.window_size: tuple[int, int] = (800, 600)
+        # 最小窗口尺寸（DIP）；None 表示不限制。可通过 OverlappedPresenter 生效。
+        self.window_min_size: tuple[int, int] | None = None
         self.window_backdrop: Any = None
+        # 默认把页面包进可滚动容器；导航外壳等固定布局可关闭。
+        self.scrollable = scrollable
+        self.content_padding = content_padding
+        # 页面里放一个 TitleBar 并开启此项，即可使用原生集成标题栏。
+        self.extends_content_into_title_bar = extends_content_into_title_bar
 
         self._window: Window | None = None
         self._timer: Any = None
@@ -147,16 +161,42 @@ class _WithUIApplication(Application, IXamlMetadataProvider):
         self._window = win
         win.title = app.window_title or "WithUI3"
         _apply_backdrop(win, app.window_backdrop)
+        if app.extends_content_into_title_bar:
+            win.extends_content_into_title_bar = True
 
         # 3) 页面 → 窗口内容。外层套 ScrollViewer：小窗口里内容超长时仍可滚动，
         #    这也是 WinUI Gallery 每个示例页的做法。
         root = app._build_page()
-        win.content = _wrap_scrollable(root.native)
+        if app.scrollable:
+            win.content = _wrap_scrollable(root.native, app.content_padding)
+        else:
+            # 由页面自己负责滚动区域；根元素直接铺满窗口客户区。
+            win.content = root.native
+
+        if app.extends_content_into_title_bar:
+            title_bar = next(
+                (
+                    element
+                    for element in live_elements()
+                    if getattr(type(element), "_is_title_bar", False)
+                ),
+                None,
+            )
+            if title_bar is None:
+                raise RuntimeError(
+                    "开启了 extends_content_into_title_bar，但页面里没有 TitleBar"
+                )
+            win.set_title_bar(title_bar.native)
 
         # 4) 显示窗口。尺寸必须在 activate 之后设置：WinUI 首次激活会把窗口
         #    恢复成默认尺寸，activate 之前的 SetWindowPos 会被覆盖。
         win.add_closed(self._on_closed)
         win.activate()
+        # 标题栏必须在 activate / SetTitleBar 之后重新着色：系统会在设置标题栏和
+        # 激活窗口时重置标题栏按钮颜色，过早设置会退回默认强调色悬停底。
+        if app.extends_content_into_title_bar:
+            _apply_caption_theme(win)
+        _apply_window_min_size(win, app.window_min_size)
         _apply_window_size(win, app.window_size)
 
         if _smoke_ms() > 0:
@@ -234,15 +274,33 @@ class _WithUIApplication(Application, IXamlMetadataProvider):
 # ---------------------------------------------------------------------- 窗口
 
 
-def _wrap_scrollable(element: Any) -> Any:
+def _wrap_scrollable(element: Any, padding: Any = 16) -> Any:
     from winrt.microsoft.ui.xaml.controls import ScrollBarVisibility, ScrollViewer
 
     viewer = ScrollViewer()
-    viewer.padding = (16, 16, 16, 16)
+    viewer.padding = _as_thickness(padding)
     viewer.vertical_scroll_bar_visibility = ScrollBarVisibility.AUTO
     viewer.horizontal_scroll_bar_visibility = ScrollBarVisibility.DISABLED
     viewer.content = element
     return viewer
+
+
+def _as_thickness(value: Any) -> tuple[float, float, float, float]:
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return (float(value),) * 4
+    if isinstance(value, str):
+        raise TypeError("content_padding 需要数字或 1/2/4 元组，不能直接传字符串")
+    try:
+        parts = tuple(float(part) for part in value)
+    except TypeError as exc:
+        raise TypeError(f"content_padding 需要数字或 1/2/4 元组，收到 {value!r}") from exc
+    if len(parts) == 1:
+        return parts * 4
+    if len(parts) == 2:
+        return (parts[0], parts[1], parts[0], parts[1])
+    if len(parts) == 4:
+        return parts
+    raise ValueError(f"content_padding 需要 1、2 或 4 个数值，收到 {value!r}")
 
 
 def _set_dpi_awareness() -> None:
@@ -269,6 +327,63 @@ def _apply_backdrop(win: Window, backdrop: Any) -> None:
         )
     except Exception:  # noqa: BLE001 - Windows 10 没有 Mica，降级即可
         pass
+
+
+def _apply_caption_theme(win: Window) -> None:
+    """对齐微软 Gallery：高标题栏 + 跟随深浅主题的系统标题栏按钮配色。"""
+
+    try:
+        from winrt.microsoft.ui.windowing import TitleBarHeightOption
+        from winrt.microsoft.ui.xaml import Application, ApplicationTheme
+
+        from ._titlebar import set_button_colors
+
+        title_bar = win.app_window.title_bar
+
+        dark = Application.current.requested_theme == ApplicationTheme.DARK
+        title_bar.preferred_height_option = TitleBarHeightOption.TALL
+        set_button_colors(title_bar, dark)
+    except Exception:  # noqa: BLE001 - 系统不支持自定义标题栏按钮时保留默认外观
+        pass
+
+
+def _apply_window_min_size(win: Window, size: Any) -> bool:
+    """对齐官方 WindowHelper：按 DPI 把 DIP 最小尺寸换算为物理像素。"""
+
+    if not size:
+        return False
+    try:
+        width, height = int(size[0]), int(size[1])
+    except (TypeError, ValueError, IndexError):
+        return False
+    if width <= 0 or height <= 0:
+        return False
+
+    hwnd = _window_handle(win.title)
+    if not hwnd:
+        return False
+
+    user32 = ctypes.windll.user32
+    try:
+        user32.GetDpiForWindow.restype = ctypes.c_uint
+        user32.GetDpiForWindow.argtypes = (ctypes.c_void_p,)
+        dpi = user32.GetDpiForWindow(ctypes.c_void_p(hwnd)) or 96
+    except AttributeError:
+        dpi = 96
+    scale = dpi / 96.0
+
+    try:
+        from winrt.microsoft.ui.windowing import OverlappedPresenter
+
+        presenter = win.app_window.presenter
+        # presenter 属性返回 AppWindowPresenter 基类包装，即使 isinstance 为真也
+        # 拿不到 OverlappedPresenter 的 PreferredMinimum*，需要显式向下转换。
+        presenter = presenter.as_(OverlappedPresenter)
+        presenter.preferred_minimum_width = int(width * scale)
+        presenter.preferred_minimum_height = int(height * scale)
+        return True
+    except Exception:  # noqa: BLE001 - 非 Overlapped 窗口或旧系统不支持时忽略
+        return False
 
 
 def _window_handle(title: str) -> int:

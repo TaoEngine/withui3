@@ -47,12 +47,47 @@ class StackPanel(Element):
             return
         super()._set_prop(name, value)
 
+    @property
+    def children(self):
+        """带边框的 StackPanel 实际把子元素放在内层 Panel，这里统一暴露。"""
+
+        return self._inner.children if self._decorated else self.native.children
+
 
 class Grid(Element):
-    """子元素叠放的 Grid。"""
+    """网格布局：支持 ``rows`` / ``columns`` 定义与子元素附加属性。
+
+    ``columns=("*", "Auto")`` 与 ``rows=(200, "*")`` 是简写：
+    数字表示像素，``"*"`` / ``"2*"`` 表示比例，``"Auto"`` 表示自适应。
+    子元素直接写 ``grid_row=0, grid_column=1`` 即可。
+    """
 
     _native_type = _Grid
     _children_attr = "children"
+
+    def __init__(self, *args, **kwargs) -> None:
+        columns = kwargs.pop("columns", None)
+        rows = kwargs.pop("rows", None)
+        super().__init__(*args, **kwargs)
+        if columns is not None:
+            self._set_track_definitions(self.native.column_definitions, columns, False)
+        if rows is not None:
+            self._set_track_definitions(self.native.row_definitions, rows, True)
+
+    def _set_track_definitions(self, collection, specs, is_row: bool) -> None:
+        from winrt.microsoft.ui.xaml import GridLength
+        from winrt.microsoft.ui.xaml.controls import ColumnDefinition, RowDefinition
+
+        if isinstance(specs, (str, int, float, GridLength)):
+            specs = (specs,)
+        for spec in specs:
+            if is_row:
+                definition = RowDefinition()
+                definition.height = _grid_length(spec)
+            else:
+                definition = ColumnDefinition()
+                definition.width = _grid_length(spec)
+            collection.append(definition)
 
 
 class Border(Element):
@@ -67,6 +102,28 @@ class ScrollViewer(Element):
 
     _native_type = _ScrollViewer
     _content_attr = "content"
+
+
+def _grid_length(spec):
+    """把 200 / "*" / "2*" / "Auto" 转成原生 GridLength。"""
+
+    from winrt.microsoft.ui.xaml import GridLength, GridUnitType
+
+    if isinstance(spec, GridLength):
+        return spec
+    if isinstance(spec, (int, float)) and not isinstance(spec, bool):
+        return GridLength(float(spec), GridUnitType.PIXEL)
+    if spec is None:
+        return GridLength(1.0, GridUnitType.STAR)
+    if isinstance(spec, str):
+        text = spec.strip().lower()
+        if text == "auto":
+            return GridLength(1.0, GridUnitType.AUTO)
+        if text.endswith("*"):
+            factor = text[:-1].strip()
+            return GridLength(float(factor) if factor else 1.0, GridUnitType.STAR)
+        return GridLength(float(text), GridUnitType.PIXEL)
+    raise TypeError(f"无法识别的 Grid 尺寸：{spec!r}")
 
 
 __all__ = ["Border", "Grid", "ScrollViewer", "StackPanel"]

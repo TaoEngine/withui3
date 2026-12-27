@@ -17,6 +17,14 @@ from typing import Any
 
 from winrt.system import box_string, unbox_string
 
+# Grid 的附加属性：声明时直接写成 grid_row=1、grid_column=0。
+_GRID_ATTACHED = {
+    "grid_row": "set_row",
+    "grid_column": "set_column",
+    "grid_row_span": "set_row_span",
+    "grid_column_span": "set_column_span",
+}
+
 # 当前正在构建的父元素栈（with 块）。
 _stack: list[Element] = []
 # 页面构建期间没有父元素的顶层元素。
@@ -103,6 +111,9 @@ class Element:
             raise TypeError(f"{type(self).__name__} 不接受位置参数")
 
     def _set_prop(self, name: str, value: Any) -> None:
+        if name in _GRID_ATTACHED:
+            self._set_grid_attached(name, value)
+            return
         if name == "content" or (
             self._content_attr is not None and name == self._content_attr
         ):
@@ -115,8 +126,16 @@ class Element:
             value = _resolve_style(value)
         elif name == "navigate_uri" and isinstance(value, str):
             value = _make_uri(value)
+        elif isinstance(value, Element):
+            # 非 content 的对象属性也可以直接传包装元素，例如 icon、header。
+            value = value.native
         else:
-            if name == "background" and isinstance(value, str) and _is_light(value):
+            if (
+                name == "background"
+                and isinstance(value, str)
+                and not value.strip().startswith("@")
+                and _is_light(value)
+            ):
                 # 浅色卡片上的默认文字在深色主题里是白色，会看不见；
                 # 让这个元素改用浅色主题，子元素会继承。
                 from winrt.microsoft.ui.xaml import ElementTheme
@@ -134,6 +153,12 @@ class Element:
                 setattr(self.native, name, box_string(value))
             else:
                 raise
+
+    def _set_grid_attached(self, name: str, value: Any) -> None:
+        from winrt.microsoft.ui.xaml.controls import Grid as NativeGrid
+
+        setter = getattr(NativeGrid, _GRID_ATTACHED[name])
+        setter(self.native, int(value))
 
     def _set_content(self, value: Any) -> None:
         if self._content_attr is None:
@@ -256,10 +281,31 @@ class Element:
     @property
     def selected_item(self) -> Any:
         raw = self.native.selected_item
+        # 字符串选项是常见路径，先拆箱，避免在历史元素里逐个探测接口。
+        if isinstance(raw, str):
+            return raw
+        try:
+            return unbox_string(raw)
+        except TypeError:
+            pass
+        wrapper = _find_wrapper(raw)
+        if wrapper is not None:
+            return wrapper
+        return raw
+
+    @property
+    def tag(self) -> Any:
+        """NavigationViewItem 等控件的标签；字符串会自动拆箱。"""
+
+        raw = self.native.tag
         try:
             return unbox_string(raw)
         except TypeError:
             return raw
+
+    @tag.setter
+    def tag(self, value: Any) -> None:
+        self._set_prop("tag", value)
 
     # ------------------------------------------------------------------ 上下文
 
@@ -284,6 +330,42 @@ def _as_object(value: Any) -> Any:
     if isinstance(value, str):
         return box_string(value)
     return value
+
+
+def _find_wrapper(native: Any) -> Element | None:
+    """把原生选中项还原成创建它的包装元素；不是包装元素时返回 None。"""
+
+    if native is None:
+        return None
+    native_type = type(native)
+    # 快速路径：选中项大多是控件，先只看相同运行类型的候选。
+    for element in reversed(_live):
+        candidate = element.native
+        if type(candidate) is not native_type:
+            continue
+        if candidate is native:
+            return element
+        try:
+            if candidate == native:
+                return element
+        except Exception:  # noqa: BLE001 - 某些 WinRT 对象不支持相等比较
+            pass
+    # 兼容投影返回了不同接口类型的情况，再回退到完整匹配。
+    for element in reversed(_live):
+        candidate = element.native
+        if candidate is native:
+            return element
+        try:
+            if candidate == native:
+                return element
+        except Exception:  # noqa: BLE001 - 某些 WinRT 对象不支持相等比较
+            pass
+        try:
+            if native.as_(type(candidate)) == candidate:
+                return element
+        except Exception:  # noqa: BLE001 - 不是同一种接口时继续
+            pass
+    return None
 
 
 def _make_uri(value: str) -> Any:
@@ -352,7 +434,16 @@ def _parse_color(text: str) -> tuple[int, int, int, int]:
 
 
 def _brush(value: str) -> Any:
-    key = value.strip().lower()
+    raw = value.strip()
+    if raw.startswith("@"):
+        # 主题资源画刷：@TextFillColorPrimaryBrush 等，由当前主题自动解析。
+        from winrt.microsoft.ui.xaml import Application
+        from winrt.microsoft.ui.xaml.media import Brush
+
+        found = Application.current.resources.lookup(box_string(raw[1:]))
+        return found.as_(Brush)
+
+    key = raw.lower()
     cached = _BRUSH_CACHE.get(key)
     if cached is not None:
         return cached
@@ -385,6 +476,16 @@ def _coerce_value(name: str, value: Any) -> Any:
         and not isinstance(value, bool)
     ):
         return (float(value),) * 4
+    if name in _THICKNESS_PROPS and isinstance(value, (tuple, list)):
+        parts = tuple(float(part) for part in value)
+        if len(parts) == 1:
+            return parts * 4
+        if len(parts) == 2:
+            # 与 XAML 的 "水平,垂直" 写法一致。
+            return (parts[0], parts[1], parts[0], parts[1])
+        if len(parts) == 4:
+            return parts
+        raise ValueError(f"{name} 需要 1、2 或 4 个数值，收到 {value!r}")
     if (
         name in _CORNER_PROPS
         and isinstance(value, (int, float))

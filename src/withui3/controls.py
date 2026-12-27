@@ -7,19 +7,32 @@ snake_case 投影名。每个类只声明“内容怎么挂、子元素往哪放
 from __future__ import annotations
 
 from winrt.microsoft.ui.xaml.controls import (
+    AutoSuggestBox as _AutoSuggestBox,
     Button as _Button,
     CheckBox as _CheckBox,
     ColorPicker as _ColorPicker,
     ComboBox as _ComboBox,
     DropDownButton as _DropDownButton,
+    Expander as _Expander,
     FlipView as _FlipView,
     FontIcon as _FontIcon,
     Grid as _NativeGrid,
     GridView as _GridView,
     HyperlinkButton as _HyperlinkButton,
     Image as _Image,
+    InfoBadge as _InfoBadge,
+    InfoBar as _InfoBar,
+    ListView as _ListView,
+    ListViewItem as _ListViewItem,
     MenuFlyout as _MenuFlyout,
     MenuFlyoutItem as _MenuFlyoutItem,
+    MenuFlyoutSeparator as _MenuFlyoutSeparator,
+    NavigationView as _NavigationView,
+    NavigationViewItem as _NavigationViewItem,
+    NavigationViewItemHeader as _NavigationViewItemHeader,
+    NavigationViewItemSeparator as _NavigationViewItemSeparator,
+    ProgressBar as _ProgressBar,
+    ProgressRing as _ProgressRing,
     RadioButton as _RadioButton,
     RadioButtons as _RadioButtons,
     RatingControl as _RatingControl,
@@ -27,6 +40,7 @@ from winrt.microsoft.ui.xaml.controls import (
     SplitButton as _SplitButton,
     TextBlock as _TextBlock,
     TextBox as _TextBox,
+    TitleBar as _TitleBar,
     ToggleSplitButton as _ToggleSplitButton,
     ToggleSwitch as _ToggleSwitch,
 )
@@ -246,9 +260,140 @@ class MenuFlyoutItem(Element):
     _icon_attr = "icon"
 
 
+class MenuFlyoutSeparator(Element):
+    """菜单项之间的分隔线；可放进 MenuFlyout 的 items。"""
+
+    _native_type = _MenuFlyoutSeparator
+
+
 class FontIcon(Element):
     _native_type = _FontIcon
     _is_icon = True
+
+
+# ---------------------------------------------------------------------- 导航与反馈
+
+
+class AutoSuggestBox(Element):
+    """带建议下拉的搜索框；建议项通过 ``items=[...]`` 提供。"""
+
+    _native_type = _AutoSuggestBox
+    _children_attr = "items"
+    _object_props = frozenset({"header"})
+
+
+class NavigationViewItem(Element):
+    """NavigationView 的导航项；可嵌套子项并使用 FontIcon 作为图标。"""
+
+    _native_type = _NavigationViewItem
+    _primary_attr = "content"
+    _content_attr = "content"
+    _icon_attr = "icon"
+    _children_attr = "menu_items"
+    _object_props = frozenset({"tag"})
+
+
+class NavigationViewItemHeader(Element):
+    """导航菜单里的分组标题。"""
+
+    _native_type = _NavigationViewItemHeader
+    _primary_attr = "content"
+    _content_attr = "content"
+
+
+class NavigationViewItemSeparator(Element):
+    """导航菜单里的分隔线。"""
+
+    _native_type = _NavigationViewItemSeparator
+
+
+class NavigationView(Element):
+    """WinUI 原生导航外壳：左侧菜单 + 右侧内容。
+
+    在 ``with NavigationView():`` 中，NavigationViewItem / Header / Separator
+    进入 ``menu_items``，其它元素成为内容区域。
+    """
+
+    _native_type = _NavigationView
+    _content_attr = "content"
+
+    def _add_child(self, child: Element) -> None:
+        if isinstance(
+            child,
+            (NavigationViewItem, NavigationViewItemHeader, NavigationViewItemSeparator),
+        ):
+            self.native.menu_items.append(child.native)
+            return
+        if child._is_flyout:
+            raise TypeError("NavigationView 不接受 flyout 子元素")
+        self._set_content(child)
+
+
+class InfoBar(Element):
+    """页面内状态提示条；用 title / message / severity 声明。"""
+
+    _native_type = _InfoBar
+    _primary_attr = "content"
+    _content_attr = "content"
+
+
+# ---------------------------------------------------------------------- 标题栏
+
+
+class TitleBar(Element):
+    """窗口标题栏控件：放入页面并配合 App(extends_content_into_title_bar=True)。"""
+
+    _native_type = _TitleBar
+    _content_attr = "content"
+    _is_title_bar = True
+
+
+# ---------------------------------------------------------------------- 进度与状态
+
+
+class ProgressBar(Element):
+    """进度条；minimum、maximum、value、show_error、show_paused 等均为原生属性。"""
+
+    _native_type = _ProgressBar
+
+
+class ProgressRing(Element):
+    """进度环；用 is_active 启停动画，用 is_indeterminate 切换确定/不确定模式。"""
+
+    _native_type = _ProgressRing
+
+
+class InfoBadge(Element):
+    """信息徽标；用 value 显示数字，或通过原生 icon_source 设置图标。"""
+
+    _native_type = _InfoBadge
+
+
+# ---------------------------------------------------------------------- 展开与列表
+
+
+class Expander(Element):
+    """可展开容器：header 是可见标题，content 是展开后显示的内容。"""
+
+    _native_type = _Expander
+    _primary_attr = "content"
+    _content_attr = "content"
+    _object_props = frozenset({"header"})
+
+
+class ListView(Element):
+    """原生列表视图；子 ListViewItem 进入 items，选择属性与事件照常透传。"""
+
+    _native_type = _ListView
+    _children_attr = "items"
+
+
+class ListViewItem(Element):
+    """ListView 的列表项；内容通过 content 声明，原生没有 Icon 属性。"""
+
+    _native_type = _ListViewItem
+    _primary_attr = "content"
+    _content_attr = "content"
 
 
 # ---------------------------------------------------------------------- 转换
@@ -310,20 +455,33 @@ def _apply_flipview_orientation(native, value):
 
 
 __all__ = [
+    "AutoSuggestBox",
     "Button",
     "CheckBox",
     "ColorPicker",
     "ComboBox",
     "DropDownButton",
     "Ellipse",
+    "Expander",
     "FlipView",
     "FontIcon",
     "GridView",
     "HyperlinkButton",
     "Image",
+    "InfoBadge",
+    "InfoBar",
     "ItemsRepeater",
+    "ListView",
+    "ListViewItem",
     "MenuFlyout",
     "MenuFlyoutItem",
+    "MenuFlyoutSeparator",
+    "NavigationView",
+    "NavigationViewItem",
+    "NavigationViewItemHeader",
+    "NavigationViewItemSeparator",
+    "ProgressBar",
+    "ProgressRing",
     "RadioButton",
     "RadioButtons",
     "RatingControl",
@@ -333,6 +491,7 @@ __all__ = [
     "SplitButton",
     "TextBlock",
     "TextBox",
+    "TitleBar",
     "ToggleButton",
     "ToggleSplitButton",
     "ToggleSwitch",
